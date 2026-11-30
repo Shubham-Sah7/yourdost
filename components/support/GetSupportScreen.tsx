@@ -222,7 +222,7 @@ export default function GetSupportScreen({ onNavigateTab }: GetSupportScreenProp
             borderRadius: YD_RADIUS.feature,
             background: YD.lavender,
             overflow: "hidden",
-            padding: "24px 138px 24px 20px",
+            padding: "28px 138px 28px 20px",
             flexShrink: 0,
           }}
         >

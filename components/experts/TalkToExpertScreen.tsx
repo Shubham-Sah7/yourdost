@@ -221,7 +221,7 @@ export default function TalkToExpertScreen() {
             borderRadius: YD_RADIUS.feature,
             background: YD.lavender,
             overflow: "hidden",
-            padding: "24px 148px 24px 20px",
+            padding: "28px 148px 28px 20px",
             flexShrink: 0,
             animation: reducedMotion ? "none" : `ydFadeUp 220ms ${SPRING_EASE} both`,
           }}

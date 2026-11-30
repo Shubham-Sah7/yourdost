@@ -251,7 +251,7 @@ export default function SelfHelpScreen({ onNavigateTab }: SelfHelpScreenProps) {
             borderRadius: YD_RADIUS.feature,
             background: YD.lavender,
             overflow: "hidden",
-            padding: "24px 134px 24px 20px",
+            padding: "28px 134px 28px 20px",
             flexShrink: 0,
           }}
         >

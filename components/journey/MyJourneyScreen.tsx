@@ -357,7 +357,7 @@ export default function MyJourneyScreen({ onNavigateTab }: MyJourneyScreenProps)
                 borderRadius: YD_RADIUS.feature,
                 background: YD.lavender,
                 overflow: "hidden",
-                padding: "24px 150px 24px 20px",
+                padding: "28px 150px 28px 20px",
                 flexShrink: 0,
                 animation: reducedMotion ? "none" : `ydFadeUp 220ms ${SPRING_EASE} both`,
               }}
