@@ -48,38 +48,57 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    /* Official YourDOST Brand Tokens (Logo Yellow Primary) */
+    --yd-primary:        #FBD243;
+    --yd-primary-ink:    #1E1C28;
+    --yd-purple:         #52286F;
+    --yd-purple-dark:    #36194A;
+    --yd-purple-light:   #7A5894;
+    --yd-yellow:         #FBD243;
+    --yd-orange:         #EE8226;
+    --yd-lavender:       #F3ECF9;
+    --yd-lavender-mid:   #E5DAF4;
+    --yd-blue:           #EAF2FC;
+    --yd-mint:           #E9F6EE;
+    --yd-mint-accent:    #257C56;
+    --yd-bg:             #FAF9F6;
+    --yd-surface:        #FFFFFF;
+    --yd-text:           #1E1C28;
+    --yd-text-secondary: #535061;
+    --yd-border:         #E8E5EE;
+
+    --background: oklch(0.98 0.004 90);
+    --foreground: oklch(0.12 0.03 290);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.12 0.03 290);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.12 0.03 290);
+    --primary: oklch(0.86 0.16 90);
+    --primary-foreground: oklch(0.16 0.02 285);
+    --secondary: oklch(0.96 0.04 92);
+    --secondary-foreground: oklch(0.16 0.02 285);
+    --muted: oklch(0.96 0.01 290);
+    --muted-foreground: oklch(0.5 0.05 290);
+    --accent: oklch(0.96 0.04 92);
+    --accent-foreground: oklch(0.16 0.02 285);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --border: oklch(0.91 0.02 290);
+    --input: oklch(0.91 0.02 290);
+    --ring: oklch(0.86 0.16 90);
+    --chart-1: oklch(0.32 0.1 290);
+    --chart-2: oklch(0.5 0.1 290);
+    --chart-3: oklch(0.68 0.1 290);
+    --chart-4: oklch(0.75 0.15 70);
+    --chart-5: oklch(0.6 0.08 150);
+    --radius: 0.875rem;
     --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.12 0.03 290);
+    --sidebar-primary: oklch(0.32 0.1 290);
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar-accent: oklch(0.94 0.03 290);
+    --sidebar-accent-foreground: oklch(0.32 0.1 290);
+    --sidebar-border: oklch(0.91 0.02 290);
+    --sidebar-ring: oklch(0.5 0.1 290);
 }
 
 .dark {
@@ -119,11 +138,118 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+    font-family: var(--font-sans), "Poppins", system-ui, sans-serif;
+  }
   html {
     @apply font-sans;
-    }
+  }
+}
+
+/* YourDOST Refined Motion System (150–240ms) */
+@keyframes ydFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ydHeroScale {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ydDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ydCheckDraw {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ydSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ydFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.yd-pressable {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.yd-pressable:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.yd-pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.yd-activity-arrow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.yd-pressable:hover .yd-activity-arrow,
+.yd-pressable:active .yd-activity-arrow {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .yd-pressable:hover:not(:disabled),
+  .yd-pressable:active:not(:disabled),
+  .yd-pressable:hover .yd-activity-arrow,
+  .yd-pressable:active .yd-activity-arrow {
+    transform: none !important;
+  }
 }
