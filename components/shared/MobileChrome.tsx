@@ -20,8 +20,8 @@ export type { AppNavTab }
  * Shared safe-area aware bottom clearance for fixed bottom bar & pinned CTAs.
  * Nav bar = 71px + max(10px, env(safe-area-inset-bottom)).
  */
-export const NAV_SAFE_BOTTOM_CLEARANCE = "calc(83px + max(10px, env(safe-area-inset-bottom)))"
-export const SCROLL_BOTTOM_CLEARANCE = "calc(96px + max(10px, env(safe-area-inset-bottom)))"
+export const NAV_SAFE_BOTTOM_CLEARANCE = "calc(84px + max(10px, env(safe-area-inset-bottom)))"
+export const SCROLL_BOTTOM_CLEARANCE = "calc(98px + max(10px, env(safe-area-inset-bottom)))"
 
 export function routeForNavTab(tab: AppNavTab): string | null {
   switch (tab) {
@@ -144,17 +144,28 @@ export function FloatingBottomNav({ activeTab, onSelectTab }: FloatingBottomNavP
         bottom: 0,
         left: 0,
         right: 0,
-        padding: "8px 12px max(10px, env(safe-area-inset-bottom))",
-        background: YD.white,
-        borderTop: `1px solid ${YD.border}`,
+        padding: "0 14px max(10px, env(safe-area-inset-bottom))",
+        background: "transparent",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         gap: 8,
         zIndex: 10,
+        pointerEvents: "none",
       }}
     >
-      <nav aria-label="Primary navigation" style={{ width: "100%" }}>
+      <nav
+        aria-label="Primary navigation"
+        style={{
+          width: "100%",
+          borderRadius: 22,
+          background: YD.white,
+          border: `1px solid ${YD.border}`,
+          boxShadow: "0 8px 24px rgba(30, 28, 40, 0.08)",
+          padding: 4,
+          pointerEvents: "auto",
+        }}
+      >
         <div
           style={{
             position: "relative",
@@ -163,7 +174,7 @@ export function FloatingBottomNav({ activeTab, onSelectTab }: FloatingBottomNavP
             alignItems: "center",
           }}
         >
-          {/* Animated active tab indicator surface */}
+          {/* Animated active tab selection pill (clean fill, no extra border) */}
           <div
             ref={indicatorRef}
             aria-hidden="true"
@@ -173,7 +184,7 @@ export function FloatingBottomNav({ activeTab, onSelectTab }: FloatingBottomNavP
               bottom: 0,
               left: 0,
               width: "25%",
-              padding: "0 3px",
+              padding: "0 2px",
               transform: `translateX(${activeIndex * 100}%)`,
               transition: reducedMotion
                 ? "none"
@@ -182,18 +193,15 @@ export function FloatingBottomNav({ activeTab, onSelectTab }: FloatingBottomNavP
               pointerEvents: "none",
             }}
           >
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: YD_RADIUS.control,
-                  background: isSupportActive ? YD.primaryTintActive : YD.primaryTint,
-                  border: isSupportActive
-                    ? `1px solid ${YD.primary}`
-                    : `1px solid ${YD.primaryBorder}`,
-                  transition: "background 180ms ease, border-color 180ms ease",
-                }}
-              />
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                borderRadius: 18,
+                background: isSupportActive ? YD.primaryTintActive : YD.primaryTint,
+                transition: "background 180ms ease",
+              }}
+            />
           </div>
 
           <NavTabButton
